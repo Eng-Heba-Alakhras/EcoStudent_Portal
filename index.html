@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoStudent Portal - بوابة الطالب</title>
+    <style>
+        /* شغل ملاك: تصميم متجاوب (Responsive Design) */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h1 { color: #2c3e50; text-align: center; }
+
+        /* شغل هبة: واجهة البحث */
+        .search-box {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        input[type="text"] {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .course-card {
+            border: 1px solid #eee;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .btn-register {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* Responsive Query للموبايل - شغل ملاك */
+        @media (max-width: 600px) {
+            .search-box { flex-direction: column; }
+            .course-card { flex-direction: column; text-align: center; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>بوابة EcoStudent الأكاديمية</h1>
+    
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="ابحث عن المادة (اسم أو كود)..." onkeyup="filterCourses()">
+    </div>
+
+    <div id="courseList">
+        </div>
+</div>
+
+<script>
+    // بيانات تجريبية (سيتم ربطها بـ API مرام لاحقاً)
+    const courses = [
+        { id: 'CS101', name: 'مقدمة في البرمجة', hours: 3 },
+        { id: 'MATH201', name: 'تفاضل وتكامل 2', hours: 3 },
+        { id: 'ENG102', name: 'لغة إنجليزية أكاديمية', hours: 2 },
+        { id: 'SWE301', name: 'هندسة برمجيات 1', hours: 3 }
+    ];
+
+    function displayCourses(data) {
+        const list = document.getElementById('courseList');
+        list.innerHTML = '';
+        data.forEach(course => {
+            list.innerHTML += `
+                <div class="course-card">
+                    <div>
+                        <strong>${course.id}</strong> - ${course.name} 
+                        <br><small>الساعات: ${course.hours}</small>
+                    </div>
+                    <button class="btn-register" onclick="registerCourse('${course.id}')">تسجيل</button>
+                </div>
+            `;
+        });
+    }
+
+    // مهمة هبة: منطق البحث
+    function filterCourses() {
+        const term = document.getElementById('searchInput').value.toLowerCase();
+        const filtered = courses.filter(c => 
+            c.name.toLowerCase().includes(term) || c.id.toLowerCase().includes(term)
+        );
+        displayCourses(filtered);
+    }
+
+    // مهمة مرام: التمهيد للـ API (إرسال طلب تسجيل)
+    function registerCourse(courseId) {
+        alert('تم إرسال طلب تسجيل للمادة: ' + courseId + '\nسيتم الربط مع قاعدة بيانات MySQL قريباً.');
+        // هنا سيتم وضع كود الـ fetch الخاص بـ مرام
+    }
+
+    // تشغيل العرض عند فتح الصفحة
+    displayCourses(courses);
+</script>
+
+</body>
+</html>

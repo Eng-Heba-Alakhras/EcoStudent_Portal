@@ -5,13 +5,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EcoStudent Portal - بوابة الطالب</title>
     <style>
-        /* شغل ملاك: تصميم متجاوب (Responsive Design) */
+        /* [مهمة ملاك]: تصميم متجاوب (Responsive Design) */
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: #f4f7f6;
             margin: 0;
-            padding: 20px;
+            padding: 0; /* شلنا الـ padding من الجسم عشان الهيدر يكون على الكامل */
         }
+
+        /* تنسيق الهيدر الجديد - لربط الصفحات */
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        header a {
+            color: white;
+            text-decoration: none;
+            background: #27ae60;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
         .container {
             max-width: 800px;
             margin: auto;
@@ -22,7 +42,7 @@
         }
         h1 { color: #2c3e50; text-align: center; }
 
-        /* شغل هبة: واجهة البحث */
+        /* [مهمة هبة]: واجهة البحث */
         .search-box {
             margin-bottom: 20px;
             display: flex;
@@ -30,9 +50,10 @@
         }
         input[type="text"] {
             flex: 1;
-            padding: 10px;
+            padding: 12px;
             border: 1px solid #ddd;
             border-radius: 5px;
+            font-size: 16px;
         }
         .course-card {
             border: 1px solid #eee;
@@ -42,7 +63,9 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            transition: 0.3s;
         }
+        .course-card:hover { background-color: #f9f9f9; }
         .btn-register {
             background-color: #27ae60;
             color: white;
@@ -54,12 +77,21 @@
 
         /* Responsive Query للموبايل - شغل ملاك */
         @media (max-width: 600px) {
+            header { flex-direction: column; gap: 10px; }
             .search-box { flex-direction: column; }
             .course-card { flex-direction: column; text-align: center; gap: 10px; }
+            input[type="text"] { width: 100%; box-sizing: border-box; }
         }
     </style>
 </head>
 <body>
+
+<header>
+    <div style="font-size: 1.2rem; font-weight: bold;">EcoStudent Portal</div>
+    <nav>
+        <a href="login.html">تسجيل دخول</a>
+    </nav>
+</header>
 
 <div class="container">
     <h1>بوابة EcoStudent الأكاديمية</h1>
@@ -97,7 +129,7 @@
         });
     }
 
-    // مهمة هبة: منطق البحث
+    // [مهمة هبة]: منطق البحث الفوري
     function filterCourses() {
         const term = document.getElementById('searchInput').value.toLowerCase();
         const filtered = courses.filter(c => 
@@ -106,13 +138,12 @@
         displayCourses(filtered);
     }
 
-    // مهمة مرام: التمهيد للـ API (إرسال طلب تسجيل)
+    // [مهمة مرام]: التمهيد للـ API (إرسال طلب تسجيل)
     function registerCourse(courseId) {
-        alert('تم إرسال طلب تسجيل للمادة: ' + courseId + '\nسيتم الربط مع قاعدة بيانات MySQL قريباً.');
-        // هنا سيتم وضع كود الـ fetch الخاص بـ مرام
+        alert('تم إرسال طلب تسجيل للمادة: ' + courseId + '\nسيتم الربط مع قاعدة بيانات MySQL بواسطة مرام.');
     }
 
-    // تشغيل العرض عند فتح الصفحة
+    // تشغيل العرض عند فتح الصفحة أول مرة
     displayCourses(courses);
 </script>
 
